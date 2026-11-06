@@ -3,6 +3,7 @@ package com.prac.core.jdks.jdk5.threads.executor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 import java.util.concurrent.*;
 
 /**
@@ -11,11 +12,11 @@ import java.util.concurrent.*;
  * Run: javac ExecutorFrameworkDemo.java && java ExecutorFrameworkDemo
  */
 public class ExecutorFrameworkDemo {
-    private static final int TASK_COUNT = 6;
+    private static final int TASK_COUNT = new Random().nextInt(5, 15);
     private static final int CPU_CORES = Runtime.getRuntime().availableProcessors();
 
     public static void main(String[] args) throws Exception {
-        System.out.println("System Core Size :: "+CPU_CORES);
+        System.out.println("System Core Size :: " + CPU_CORES);
         System.out.println("======================Staring Executor Framework Demo====================");
         fixedThreadPool();
         cachedThreadPool();
@@ -34,7 +35,7 @@ public class ExecutorFrameworkDemo {
         try {
             for (int i = 1; i <= TASK_COUNT; i++) {
                 int taskId = i;
-                executor.execute(() -> shortTask("fixed", taskId));
+                executor.execute(() -> shortTask("fixed", taskId, UUID.randomUUID().toString()));
             }
         } finally {
             stop(executor);
@@ -48,7 +49,7 @@ public class ExecutorFrameworkDemo {
         try {
             for (int i = 1; i <= TASK_COUNT; i++) {
                 int taskId = i;
-                executor.execute(() -> shortTask("cached", taskId));
+                executor.execute(() -> shortTask("cached", taskId, UUID.randomUUID().toString()));
             }
         } finally {
             stop(executor);
@@ -62,7 +63,7 @@ public class ExecutorFrameworkDemo {
         try {
             for (int i = 1; i <= TASK_COUNT; i++) {
                 int taskId = i;
-                executor.execute(() -> shortTask("single", taskId));
+                executor.execute(() -> shortTask("single", taskId, UUID.randomUUID().toString()));
             }
         } finally {
             stop(executor);
@@ -124,7 +125,7 @@ public class ExecutorFrameworkDemo {
         try {
             for (int i = 1; i <= 10; i++) {
                 int taskId = i;
-                executor.execute(() -> shortTask("bounded", taskId));
+                executor.execute(() -> shortTask("bounded", taskId, UUID.randomUUID().toString()));
             }
         } finally {
             stop(executor);
@@ -143,13 +144,13 @@ public class ExecutorFrameworkDemo {
         }
     }
 
-    private static void shortTask(String pool, int taskId) {
-        log(pool + " task " + taskId);
+    private static void shortTask(String pool, int taskId, String taskUUID) {
+        log(pool + " task " + taskId + " UUID :: " + taskUUID);
         try {
             Thread.sleep(80);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt(); // Preserve cancellation signal.
-            log(pool + " task " + taskId + " interrupted");
+            log(pool + " task " + taskId + " && UUID :: " + taskUUID + " interrupted");
         }
     }
 

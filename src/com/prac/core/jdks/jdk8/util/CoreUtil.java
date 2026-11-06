@@ -3,6 +3,7 @@ package com.prac.core.jdks.jdk8.util;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 import java.util.function.IntPredicate;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -89,4 +90,7 @@ public class CoreUtil {
 		return (int) ((Math.random() * (new Random().nextInt(59, 99) - new Random().nextInt(1, 58))) + new Random().nextInt(100, 999));
 	}
 
+	public static String getUUID() {
+		return UUID.randomUUID().toString();
+	}
 }// CoreUtil
