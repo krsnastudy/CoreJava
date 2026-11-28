@@ -5,17 +5,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @SuppressWarnings("unused")
 public class PopulateEmpData {
 
-    public PopulateEmpData(){
+    public PopulateEmpData() {
 
     }
 
-    public static List<Employee> populateEmployeeData(int recordsCount){
+    public static List<Employee> populateEmployeeData(int recordsCount) {
 
         Random rSal = new Random();
         Random rPC = new Random();
@@ -24,19 +25,26 @@ public class PopulateEmpData {
         int maxEno = 9999999;
         int minPin = 500000;
         int maxPin = 999999;
+        int salMinBound = 9999;
+        int salMaxBound = 999999;
+
+        Supplier<Float> generateSal = () -> Float.valueOf((rSal.nextFloat(salMinBound, salMaxBound)));
+        Supplier<Integer> generateEmpNo = () -> rEno.ints(minEno, maxEno).findAny().getAsInt();
 
         return (ArrayList<Employee>) IntStream.rangeClosed(1, recordsCount)
-                .mapToObj(i->
-                        new Employee(
-                                randomString(10),
-                                randomString(5),
-                                rEno.ints(minEno, maxEno).findFirst().getAsInt(),
+                .mapToObj(i ->
+                                new Employee(
+                                        randomString(10),
+                                        randomString(5),
+//                                        rEno.ints(minEno, maxEno).findFirst().getAsInt(),
+                                        generateEmpNo.get(),
 //                                (rSal.nextFloat(9999, 99999)),
-                                Float.valueOf((rSal.nextFloat(9999, 99999))),
-                                rPC.ints(minPin, maxPin).findFirst().getAsInt(),
-                                Department.getRandomDepartmentCode(),
-                                dateOfJoining(),
-                                Gender.getRandomGenderCode())
+//                                Float.valueOf((rSal.nextFloat(salMinBound, salMaxBound))),
+                                        generateSal.get(),
+                                        rPC.ints(minPin, maxPin).findFirst().getAsInt(),
+                                        Department.getRandomDepartmentCode(),
+                                        dateOfJoining(),
+                                        Gender.getRandomGenderCode())
                 )
                 .collect(Collectors.toList());
 
