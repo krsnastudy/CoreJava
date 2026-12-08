@@ -25,7 +25,7 @@ public class FindNextSmallestInt {
                 .stream()
                 .peek(p -> System.out.print(p + " "))
                 .filter(f -> f > 0)
-                .sorted()
+//                .sorted()
                 .max(Integer::compareTo)
                 .orElse(0);
 

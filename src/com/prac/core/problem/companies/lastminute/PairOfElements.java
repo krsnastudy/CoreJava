@@ -1,7 +1,9 @@
 package com.prac.core.problem.companies.lastminute;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 public class PairOfElements {
 
@@ -12,8 +14,15 @@ public class PairOfElements {
 		
 		int arr2[] = {-5, 4, -2, 16, 8, 9};
 		int sum2 = 15;
-		findSum(arr2, sum2);		
-		
+		findSum(arr2, sum2);
+
+		int[] arr3 = Stream.iterate(1, n -> n + 1)
+				.limit(10)
+				.map(m -> new Random().nextInt(1, 14))
+				.collect(Collectors.toList())
+				.stream().mapToInt(Integer::intValue).toArray();
+		findSum_jdk8(arr3, new Random().nextInt(5, 20));
+
 	}
 
 	static void findSum(int A[], int x) {
@@ -33,6 +42,25 @@ public class PairOfElements {
 		} else {
 			System.out.println("true "+map+" are the pairs with sum "+x);
 		}
+	}
+
+	static void findSum_jdk8(int[] A, int x) {
+
+		System.out.println("\nArray Elements :: "+ Arrays.toString(A)+"\t Sum :: "+x);
+
+		Map<Integer, Integer> map = IntStream.range(0, A.length - 1)
+				.boxed()      														   // i = 0 .. size-2
+				.flatMap(i -> IntStream.range(i + 1, A.length)                 // j = i+1 .. size-1
+						.filter(j -> A[i] + A[j] == x)                            // same condition
+						.mapToObj(j -> new int[]{A[i], A[j]}))                    // the pair
+				.collect(Collectors.toMap(
+						p -> p[0],                                               // key   = A[i]
+						p -> p[1],                                               // value = A[j]
+						(first, second) -> second));                   // same as map.put: last one wins
+
+		System.out.println(map.isEmpty()
+				? "false (There is no pair of elements whose sum is equal to " + x + ")"
+				: "true " + map + " are the pairs with sum " + x);
 	}
 }
 
