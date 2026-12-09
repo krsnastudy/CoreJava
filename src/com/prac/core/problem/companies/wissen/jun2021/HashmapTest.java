@@ -1,19 +1,20 @@
 package com.prac.core.problem.companies.wissen.jun2021;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class HashmapTest {
     public static void main(String[] args) {
 
+        int i = new Random().nextInt(4, 9);
         Map<Object, String> map = new HashMap<>();
+        map.put(1, "Java");
         map.put(2, "Java");
         map.put("2", "Java");
+        map.put(Integer.valueOf(2), "Java");
+        map.put(Integer.valueOf(3), "Java");
+        map.put(Integer.valueOf(i), "Java");
 
         System.out.println(map);
-
 
         /**/
         List<String> list = new ArrayList<>();

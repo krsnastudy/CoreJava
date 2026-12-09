@@ -11,6 +11,7 @@ public class CharSort {
         String input="tree"; // output -- eetr
 
         Comparator<Map.Entry<Character, Long>> comparator = Comparator.comparing(Map.Entry<Character, Long>::getValue).thenComparing(Map.Entry<Character, Long>::getKey).reversed();
+//        Comparator<Map.Entry<Character, Long>> comparator = Map.Entry.<Character, Long>comparingByValue(Comparator.reverseOrder()).thenComparing(Map.Entry.comparingByKey(Comparator.reverseOrder()));
 
         String collect = input.chars()
                 .mapToObj(c -> (char) c)
@@ -22,6 +23,6 @@ public class CharSort {
                 .map(m -> String.valueOf(m.getKey()).repeat(m.getValue().intValue()))
                 .collect(Collectors.joining());
 
-        System.out.println(collect);
+        System.out.println("Given :: "+input+" --> Sorted :: "+collect);
     }
 }
