@@ -38,6 +38,9 @@ public class StringReverse {
 		System.out.print("            String Reverse by Recursive : ");
 		reverseString(str);
 
+		System.out.print("               String Reverse by Reduce : ");
+		reverseStringByReduce(str);
+
 		System.out.print("String Reverse by     Java8LambdaStream : ");
 		System.out.println(usingJava8LambdaStream(str));
 
@@ -53,6 +56,11 @@ public class StringReverse {
 			System.out.print(str.charAt(str.length() - 1));
 			reverseString(str.substring(0, (str.length() - 1)));
 		}
+	}
+
+	public static void reverseStringByReduce(String str) {
+		String revStr = Stream.of(str.split("")).reduce("", (a, b) -> b + a);
+		System.out.println(revStr);
 	}
 
 	public static String usingJava8LambdaStream(final String string) {
