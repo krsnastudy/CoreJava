@@ -15,13 +15,10 @@ import java.util.stream.Collectors;
 public class FileChanges {
     @SneakyThrows
     public static void writeFile(String fileName) {
-        /*********/
         StringBuffer sb = new StringBuffer();
-        int noOfRecords = new Random().nextInt(9, 999); // How many records you want
-        List<Employee> emp = new ArrayList<Employee>();
+        int noOfRecords = new Random().nextInt(10, 100); // How many records you want
         List<EmployeeExt> empDet = new ArrayList<EmployeeExt>();
         PopulateEmpData exec = new PopulateEmpData();
-        emp = exec.populateEmpData(noOfRecords);
         empDet = exec.populateEmployeeMoreDetails(noOfRecords);
 
         empDet.parallelStream()
@@ -36,8 +33,7 @@ public class FileChanges {
                                             .collect(Collectors.joining("~"))
                     ).append("\n\n");
                 });
-        ;
-        System.out.println(sb.toString());
+//        System.out.println(sb.toString());
         String writeFileName = "src/resources/files/" + fileName;
         Files.writeString(Path.of(writeFileName), sb.toString());
         System.out.println("File Written Successfully of size " + empDet.size());
