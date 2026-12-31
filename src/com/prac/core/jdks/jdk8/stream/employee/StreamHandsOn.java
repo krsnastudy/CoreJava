@@ -5,11 +5,11 @@ import com.prac.core.jdks.jdk8.stream.employee.data.Employee;
 import com.prac.core.jdks.jdk8.stream.employee.data.EmployeeExt;
 import com.prac.core.jdks.jdk8.stream.employee.data.PopulateEmpData;
 
-import java.util.*;
-import java.util.stream.Collector;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
-
-import static java.lang.Math.round;
 
 public class StreamHandsOn {
     public static void main(String[] args) {

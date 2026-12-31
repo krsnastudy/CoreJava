@@ -1,10 +1,10 @@
 package com.prac.core.jdks.jdk8.util;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.UUID;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.*;
 import java.util.function.IntPredicate;
+import java.util.function.Supplier;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -93,4 +93,11 @@ public class CoreUtil {
 	public static String getUUID() {
 		return UUID.randomUUID().toString();
 	}
+
+	public static long getProcessTimeInMillis(Instant start) {
+		Instant end = Instant.now();
+		Duration timeElapsed = Duration.between(start, end);
+		return timeElapsed.toMillis();
+	}
+
 }// CoreUtil
