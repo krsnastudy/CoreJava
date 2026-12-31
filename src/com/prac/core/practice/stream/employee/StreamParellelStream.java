@@ -1,6 +1,7 @@
 package com.prac.core.practice.stream.employee;
 
 import com.prac.core.jdks.jdk8.stream.employee.data.Employee;
+import com.prac.core.jdks.jdk8.stream.employee.data.EmployeeExt;
 import com.prac.core.jdks.jdk8.stream.employee.data.PopulateEmpData;
 import com.prac.core.jdks.jdk8.util.CoreUtil;
 
@@ -14,14 +15,14 @@ import java.util.stream.Collectors;
 
 public class StreamParellelStream {
     public static void main(String[] args) {
-        System.out.println(CoreUtil.getUUID()+" ");
+        System.out.println("StreamParellelStream UUID :: " + CoreUtil.getUUID());
         int noOfRecords = new Random().nextInt(1000000, 9999999); // How many records you want
         PopulateEmpData exec = new PopulateEmpData();
-        List<Employee> emplList = exec.populateEmpData(noOfRecords);
+        List<EmployeeExt> emplList = exec.populateEmployeeMoreDetails(noOfRecords);
         System.out.println("No. Of records: " + emplList.size() + "\n");
 
-        Function<List<Employee>, BigDecimal> formatSalStream = employees -> BigDecimal.valueOf(employees.stream().collect(Collectors.summarizingDouble(Employee::geteSal)).getAverage()).setScale(2, RoundingMode.HALF_UP);
-        Function<List<Employee>, BigDecimal> formatSalParStream = employees -> BigDecimal.valueOf(employees.parallelStream().collect(Collectors.summarizingDouble(Employee::geteSal)).getAverage()).setScale(2, RoundingMode.HALF_UP);
+        Function<List<EmployeeExt>, BigDecimal> formatSalStream = employees -> BigDecimal.valueOf(employees.stream().collect(Collectors.summarizingDouble(Employee::geteSal)).getAverage()).setScale(2, RoundingMode.HALF_UP);
+        Function<List<EmployeeExt>, BigDecimal> formatSalParStream = employees -> BigDecimal.valueOf(employees.parallelStream().collect(Collectors.summarizingDouble(Employee::geteSal)).getAverage()).setScale(2, RoundingMode.HALF_UP);
 
         Instant startDate;
 
